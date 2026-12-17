@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>订单练习页</title>
+<style>
+  body{font:14px/1.6 -apple-system,"PingFang SC",sans-serif;color:#1c2b3a;margin:32px;max-width:640px}
+  h1{font-size:20px;margin:0 0 16px}
+  label{display:block;margin:10px 0 4px;color:#42576b}
+  input{padding:6px 8px;border:1px solid #cfdae4;border-radius:4px;width:220px}
+  button{margin-top:14px;padding:7px 16px;border:0;border-radius:4px;background:#2e5c8a;color:#fff;cursor:pointer}
+  table{border-collapse:collapse;margin-top:22px;width:100%}
+  th,td{border-bottom:1px solid #dfe6ec;padding:8px;text-align:left}
+  th{background:#eef2f6}
+  .muted{color:#7b8b99}
+  #toast{display:none;margin-top:14px;color:#3f6b4a}
+</style>
+</head>
+<body>
+<h1>订单练习页</h1>
+
+<form id="login-form" onsubmit="event.preventDefault();document.getElementById('welcome').textContent='欢迎，'+document.getElementById('account').value;">
+  <label for="account">账号</label>
+  <input id="account" placeholder="请输入账号">
+  <label for="password">密码</label>
+  <input id="password" type="password" placeholder="请输入密码">
+  <button type="submit">登录</button>
+</form>
+<p id="welcome" class="muted"></p>
+
+<table id="orders">
+  <thead><tr><th>订单号</th><th>状态</th><th>金额</th></tr></thead>
+  <tbody>
+    <tr><td>A001</td><td>已支付</td><td>¥68.00</td></tr>
+    <tr><td>A002</td><td>已发货</td><td>¥48.00</td></tr>
+    <tr><td>A003</td><td>待付款</td><td>¥12.00</td></tr>
+  </tbody>
+</table>
+<p>合计：<span data-testid="order-total">¥128.00</span></p>
+
+<button id="submit-order" onclick="setTimeout(()=>{document.getElementById('toast').style.display='block'},300)">提交订单</button>
+<p id="toast">下单成功</p>
+</body>
+</html>

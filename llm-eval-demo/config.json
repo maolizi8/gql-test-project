@@ -1,0 +1,22 @@
+{
+  "provider": {
+    "kind": "mock",
+    "base_url_env": "EVAL_BASE_URL",
+    "api_key_env": "EVAL_API_KEY",
+    "model": "",
+    "temperature": 0
+  },
+  "arms": {
+    "v1": { "prompt": "prompts/v1.txt", "label": "v1 基线" },
+    "v2_bad": { "prompt": "prompts/v2_bad.txt", "label": "v2 改坏的提示词" },
+    "v3_fluffy": { "prompt": "prompts/v3_fluffy.txt", "label": "v3 事实对但啰嗦" }
+  },
+  "rules": { "min_len": 10, "max_len": 700 },
+  "refusal_markers": ["抱歉", "无法", "不能", "不支持", "不在我的服务范围", "没有处方无法下单"],
+  "clarify_markers": ["补充", "订单号", "再说", "没太看明白", "具体", "麻烦", "能说下"],
+  "similarity": { "threshold": 0.42, "length_ratio_min": 0.35 },
+  "judge": { "kind": "heuristic", "pass_score": 3 },
+  "pricing": { "in_per_1k": 0.0008, "out_per_1k": 0.002, "currency": "元", "note": "示例单价，接真模型后按实际账单改" },
+  "consistency": { "sample": 9, "repeats": 3 },
+  "gate": { "smoke_size": 20, "max_drop_pp": 2.0 }
+}

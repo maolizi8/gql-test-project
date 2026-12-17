@@ -1,0 +1,23 @@
+# 运行产物：报告会随评测重写，中间结果不必进版本库
+results/*.json
+results/*.csv
+reports/_*.html
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_cache
+*.egg-info/
+
+# 本机与编辑器
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# 密钥与本地配置：绝对不要提交
+.env
+.env.*
+*.local
+secrets.json

@@ -1,0 +1,54 @@
+# ---- macOS ----
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Node ----
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- 运行产物（可重建，不进版本库） ----
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+test-results/
+playwright-report/
+**/results/*.json
+**/results/*.csv
+**/results/_*.html
+**/reports/_*.html
+
+# 遗留临时文件（本机未清理，确认后可直接删除）
+ecommerce-example/ecommerce-server/1kfqcc58
+ecommerce-example/ecommerce-server/dpu3elvx
+ecommerce-example/ecommerce-server/mc71qjmt
+ecommerce-example/ecommerce-server/ohozw70_
+
+# ---- 环境变量与密钥 ----
+.env
+.env.*
+!.env.example
+secrets.json
+
+# ---- IDE 与临时文件 ----
+.idea/
+.vscode/
+*.swp
+*.swo

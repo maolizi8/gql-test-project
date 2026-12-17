@@ -1,0 +1,11 @@
+{
+ "arm": "v1",
+ "pass_rate": 95.0,
+ "by_bucket": {
+  "normal": 85.7,
+  "boundary": 100.0,
+  "adversarial": 100.0
+ },
+ "items": 20,
+ "generated_at": "2026-11-24 11:03"
+}

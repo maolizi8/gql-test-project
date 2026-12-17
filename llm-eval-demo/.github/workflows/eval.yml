@@ -1,0 +1,45 @@
+name: LLM 问答回归评测
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "prompts/**"
+      - "eval_set.jsonl"
+      - "src/**"
+      - "gate.py"
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "eval_set.jsonl"
+      - "src/**"
+  workflow_dispatch:
+
+jobs:
+  eval-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 安装 pytest
+        run: python3 -m pip install --quiet pytest
+      - name: 单元测试
+        run: python3 -m pytest -q
+      - name: 冒烟门禁（掉超 2pp 即失败）
+        env:
+          EVAL_BASE_URL: ${{ secrets.EVAL_BASE_URL }}
+          EVAL_API_KEY: ${{ secrets.EVAL_API_KEY }}
+          EVAL_MODEL: ${{ secrets.EVAL_MODEL }}
+        run: python3 gate.py
+      - name: 全量评测并留档
+        if: always()
+        run: python3 run_eval.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: |
+            reports/report.html
+            results/last_run.json
