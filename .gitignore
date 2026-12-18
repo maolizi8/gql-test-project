@@ -30,16 +30,9 @@ pnpm-debug.log*
 *.sqlite3
 test-results/
 playwright-report/
-**/results/*.json
-**/results/*.csv
-**/results/_*.html
-**/reports/_*.html
+**/results/
+**/reports/
 
-# 遗留临时文件（本机未清理，确认后可直接删除）
-ecommerce-example/ecommerce-server/1kfqcc58
-ecommerce-example/ecommerce-server/dpu3elvx
-ecommerce-example/ecommerce-server/mc71qjmt
-ecommerce-example/ecommerce-server/ohozw70_
 
 # ---- 环境变量与密钥 ----
 .env

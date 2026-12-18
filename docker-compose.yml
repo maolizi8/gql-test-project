@@ -1,0 +1,47 @@
+# 本地练习环境编排：靶场前后端 + Jenkins
+# 启动：docker compose up -d --build
+# 停止并保留数据：docker compose stop
+# 停止并清空数据卷：docker compose down -v
+
+name: gql-test-project
+
+services:
+  ecommerce-server:
+    build: ./ecommerce-demo/ecommerce-server
+    container_name: gql-ecommerce-server
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      # SQLite 库文件持久化；容器重建后预置商品和造过的数据都保留
+      - ecommerce_server_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/api/health', timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  ecommerce-web:
+    build: ./ecommerce-demo/ecommerce-web
+    container_name: gql-ecommerce-web
+    # 容器内 nginx 监听 80，宿主机仍按 5173 访问
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - ecommerce-server
+    restart: unless-stopped
+
+  jenkins:
+    build: ./jenkins
+    container_name: gql-jenkins
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:50000:50000"
+    volumes:
+      # Jenkins 配置、任务、插件全部落在命名卷，不进版本库
+      - jenkins_home:/var/jenkins_home
+    restart: unless-stopped
+
+volumes:
+  ecommerce_server_data:
+  jenkins_home:

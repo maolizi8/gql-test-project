@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>接口自动化测试报告</title>
+<style>
+:root{
+  --ink:#1B222B;--ink-soft:#3A4553;--muted:#6C7783;
+  --blue:#2C6CB0;--blue-deep:#1D4F86;--blue-wash:#F4F8FD;--blue-line:#DCE7F4;
+  --paper:#fff;--bg:#EDF1F6;--line:#E1E7EF;
+  --pass-bg:#E8F4EC;--pass-ink:#1F6B45;--fail-bg:#FBEDE9;--fail-ink:#A03B22;
+  --warn-bg:#FBF4E6;--warn-ink:#8A5B12;--skip-bg:#F0F2F5;--skip-ink:#5A6470;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.68;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 18px 60px}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px 24px}
+h1{font-size:23px;margin:0 0 6px;color:var(--blue-deep);line-height:1.35}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:12px;color:var(--blue-deep);background:var(--blue-wash);border:1px solid var(--blue-line);
+  border-radius:999px;padding:3px 10px}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:13px 14px}
+.kpi .k{font-size:11.5px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--blue-deep);margin-top:2px;line-height:1.2}
+
+.banner{margin-top:14px;border-radius:8px;padding:11px 14px;font-size:13px}
+.banner.fail{background:var(--fail-bg);color:var(--fail-ink);border:1px solid #F0C6BC}
+.banner.warn{background:var(--warn-bg);color:var(--warn-ink);border:1px solid #EFDFC2}
+
+.sec{margin-top:18px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left;line-height:1.55;overflow-wrap:anywhere;word-break:break-word}
+th{background:#F5F8FC;color:var(--blue-deep);font-weight:700;font-size:12.5px}
+td.mono{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;border-radius:3px;padding:1px 6px;white-space:nowrap}
+.ok{background:var(--pass-bg);color:var(--pass-ink)}
+.no{background:var(--fail-bg);color:var(--fail-ink)}
+.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.skip{background:var(--skip-bg);color:var(--skip-ink)}
+.mark{display:inline-block;font-size:11px;color:var(--ink-soft);background:#F2F4F7;border-radius:3px;padding:1px 6px;margin-right:4px}
+.summary{color:var(--ink-soft);white-space:pre-wrap;font-size:12px}
+.empty{color:var(--muted)}
+.foot{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.7}
+
+@media screen and (max-width:760px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .wrap{padding:16px 10px 40px}
+  table{font-size:12px}
+  th,td{padding:6px}
+}
+@media print{
+  body{background:#fff;font-size:11px}
+  .wrap{max-width:none;padding:0}
+  .kpi,.banner{break-inside:avoid}
+  tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="paper">
+    <h1>接口自动化测试报告</h1>
+    <p class="sub">接口地址：http://127.0.0.1:8001</p>
+    <div class="chips">
+      <span class="chip">生成时间：2026-12-18 16:46:11</span>
+      <span class="chip">总耗时：0.34s</span>
+      <span class="chip">退出码：0</span>
+    </div>
+    <div class="kpis"><div class="kpi"><div class="k">用例总数</div><div class="v">15</div></div><div class="kpi"><div class="k">通过</div><div class="v">14</div></div><div class="kpi"><div class="k">失败</div><div class="v">0</div></div><div class="kpi"><div class="k">预期失败</div><div class="v">1</div></div><div class="kpi"><div class="k">跳过</div><div class="v">0</div></div></div>
+    <div class="banner warn">预期失败（xfail）用例对应靶场已知缺陷，按设计标记；靶场修复后去掉对应标记即可转为正常断言。</div>
+    <div class="sec">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:26%">用例</th>
+            <th style="width:18%">文件</th>
+            <th style="width:10%">状态</th>
+            <th style="width:14%">标记</th>
+            <th style="width:9%">耗时</th>
+            <th style="width:23%">摘要</th>
+          </tr>
+        </thead>
+        <tbody><tr><td>test_register_returns_token_and_user</td><td class="mono">tests/test_auth.py</td><td><span class="tag ok">通过</span></td><td></td><td class="mono">0.07s</td><td class="summary"><span class="empty">—</span></td></tr>
+<tr><td>test_register_duplicate_email_conflict</td><td class="mono">tests/test_auth.py</td><td><span class="tag ok">通过</span></td><td></td><td class="mono">0.04s</td><td class="summary"><span class="empty">—</span></td></tr>
+<tr><td>test_login_success_and_wrong_password</td><td class="mono">tests/test_auth.py</td><td><span class="tag ok">通过</span></td><td></td><td class="mono">0.09s</td><td class="summary"><span class="empty">—</span></td></tr>
+<tr><td>test_me_requires_and_accepts_token</td><td class="mono">tests/test_auth.py</td><td><span class="tag ok">通过</span></td><td></td><td class="mono">0.00s</td><td class="summary"><span class="empty">—</span></td></tr>
+<tr><td>test_cart_requires_auth</td><td class="mono">tests/test_cart.py</td><td><span class="tag ok">通过</span></td><td></td><td class="mono">0.00s</td><td class="summary"><span class="empty">—</span></td></tr>
+<tr><td>test_add_to_cart_accumulates_quantity</td><td class="mono">tests/test_cart.py</td><td><span class="tag ok">通过</span></td><td></td><td class="mono">0.02s</td><td class="summary"><span class="empty">—</span></td></tr>
+<tr><td>test_update_and_remove_cart_item</td><td class="mono">tests/test_cart.py</td><td><span class="tag ok">通过</span></td><td></td><td class="mono">0.02s</td><td class="summary"><span class="empty">—</span></td></tr>
+<tr><td>test_empty_cart_order_rejected</td><td class="mono">tests/test_orders.py</td><td><span class="tag ok">通过</span></td><td></td><td class="mono">0.00s</td><td class="summary"><span class="empty">—</span></td></tr>
+<tr><td>test_create_order_pending_and_clears_cart</td><td class="mono">tests/test_orders.py</td><td><span class="tag ok">通过</span></td><td></td><td class="mono">0.02s</td><td class="summary"><span class="empty">—</span></td></tr>
+<tr><td>test_order_deducts_stock</td><td class="mono">tests/test_orders.py</td><td><span class="tag warn">预期失败</span></td><td></td><td class="mono">0.02s</td><td class="summary">tests/test_orders.py:29: in test_order_deducts_stock
+    assert after == before - 1
+  assert 80 == (80 - 1)</td></tr>
+<tr><td>test_mock_payment_contract</td><td class="mono">tests/test_payment.py</td><td><span class="tag ok">通过</span></td><td></td><td class="mono">0.04s</td><td class="summary"><span class="empty">—</span></td></tr>
+<tr><td>test_health_check</td><td class="mono">tests/test_products.py</td><td><span class="tag ok">通过</span></td><td><span class="mark">smoke</span></td><td class="mono">0.00s</td><td class="summary"><span class="empty">—</span></td></tr>
+<tr><td>test_product_list_pagination</td><td class="mono">tests/test_products.py</td><td><span class="tag ok">通过</span></td><td><span class="mark">smoke</span></td><td class="mono">0.00s</td><td class="summary"><span class="empty">—</span></td></tr>
+<tr><td>test_product_detail_and_not_found</td><td class="mono">tests/test_products.py</td><td><span class="tag ok">通过</span></td><td></td><td class="mono">0.00s</td><td class="summary"><span class="empty">—</span></td></tr>
+<tr><td>test_product_search_by_keyword</td><td class="mono">tests/test_products.py</td><td><span class="tag ok">通过</span></td><td></td><td class="mono">0.00s</td><td class="summary"><span class="empty">—</span></td></tr></tbody>
+      </table>
+    </div>
+    <p class="foot">
+      报告由 <code>report.py</code> 在 pytest 收尾阶段自动生成，内容随每次运行重写；<code>reports/</code> 不进版本库。
+    </p>
+  </div>
+</div>
+</body>
+</html>

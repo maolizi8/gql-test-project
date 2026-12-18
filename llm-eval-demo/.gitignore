@@ -1,7 +1,6 @@
-# 运行产物：报告会随评测重写，中间结果不必进版本库
-results/*.json
-results/*.csv
-reports/_*.html
+# 运行产物：报告会随评测重写，中间结果不必进版本库；示例报告见 example-report/
+results/
+reports/
 
 # Python
 __pycache__/

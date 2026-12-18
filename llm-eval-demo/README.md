@@ -4,8 +4,7 @@
 
 > 改了一版提示词，怎么在合并之前就知道它把哪些问答搞坏了？
 
-**仓库**：Gitee `https://gitee.com/你的账号/llm-eval-demo` ｜ GitHub `https://github.com/你的账号/llm-eval-demo`
-**在线演示**：部署后打开仓库根目录的 `index.html`（项目说明页），报告在 `reports/report.html`
+**在线演示**：部署后打开仓库根目录的 `index.html`（项目说明页）；报告演示快照见 `example-report/report.html`，运行产物落在 `reports/`（已进 `.gitignore`，不进版本库）。
 
 ![评测报告首页](docs/images/report-top.png)
 
@@ -37,11 +36,11 @@ llm-eval-demo/
 ├── src/judges.py           三层判定：规则断言 → 语义相似 → 裁判评分
 ├── src/runner.py           跑评测、聚合指标、算成对胜负与一致性
 ├── src/report.py           自包含 HTML 报告
+├── example-report/         演示用报告快照（提交进版本库）
 ├── run_eval.py             评测入口
 ├── gate.py                 冒烟门禁（掉超 2pp 退出码 1）
 ├── baselines.json          门禁基线
 ├── tests/test_eval.py      7 条用例，无 pytest 也能跑
-├── docs/PUBLISH.md         双平台建仓与 Pages 部署步骤
 ├── docs/images/            README 与首页用的两张报告截图
 ├── .github/workflows/eval.yml  CI：跑测试 + 门禁 + 全量并留档
 ├── LICENSE                 MIT
@@ -106,12 +105,6 @@ python3 run_eval.py
 
 重建基线：确认某版通过后 `python3 gate.py --write-baseline`。注意冒烟集（20 条抽样）和全量（60 条）通过率会略有差异，门禁只对齐冒烟集。
 
-## 发布到双平台
-
-Gitee 主仓（国内访问快，日常改动）、GitHub 镜像（里程碑同步）。建仓、配远端、开 Pages、发布前替换占位、日常更新流程、常见问题，都写在 [`docs/PUBLISH.md`](docs/PUBLISH.md)。
-
-一句话版：先在网页端建两个**空仓**（不要初始化 README）→ `git remote add origin <Gitee>`、`git remote add gh <GitHub>` → 日常 `git push origin main`，里程碑 `git push gh main` → Pages 部署分支选 `main`、目录选根，首页就是 `index.html`。
-
 ![报告逐条明细](docs/images/report-detail.png)
 
 ## 已知局限
@@ -120,11 +113,3 @@ Gitee 主仓（国内访问快，日常改动）、GitHub 镜像（里程碑同�
 - 60 条只适合版本间对比，不代表线上分布；真实项目靠 bad case 持续回流扩集。
 - mock 模式下重复 3 次的一致率必然是 100%，这个指标接真模型后才有意义。
 - 语义相似是字面级近似，同义改写多的时候会误伤；可以用 embedding 相似度替换 `judges.similarity`。
-
-## 面试时怎么讲（3 分钟）
-
-1. **问题**：提示词和知识库都在改，人工抽几条看不出退化在哪。
-2. **做法**：把知识库当唯一事实源 → 评测集只写问题与桶 → 判定分三层各管一段 → 按桶看而不是只看总分 → 报告里每条能展开三版回答对照。
-3. **证据**：改坏提示词后通过率 93.3% → 5.0%，54 条在规则层就被挡住，3 条被语义层兜住；事实没改只改表达的版本 0 条通过，全部落在裁判层。
-4. **闭环**：`gate.py` 在 CI 里挡住退化，基线可重建，bad case 回流扩集。
-5. **边界**：mock 只证明链路，不代表模型能力；裁判层需要人工校准后才敢做门禁。
