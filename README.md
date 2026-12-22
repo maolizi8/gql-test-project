@@ -12,6 +12,7 @@
 | `llm-eval-demo/`          | LLM 问答回归评测小工程：评测集分桶、三层判定、HTML 报告、冒烟门禁；默认 mock 可离线复跑，仅依赖标准库     | Python + pytest（可选）                            | [README](llm-eval-demo/README.md)          |
 | `api-pytest-demo/`       | 接口自动化示例：对 `ecommerce-demo` 后端跑认证、商品、购物车、订单、Mock 支付链路；pytest + requests，自带 HTML 结果报告 | pytest + requests | [README](api-pytest-demo/README.md) |
 | `playwright-pytest-demo/` | Playwright Python 版 UI 自动化示例：对 `ecommerce-demo` 靶场跑列表、搜索、登录拦截、加购下单链路；页面对象、fixture、marker 分层 | pytest + pytest-playwright | [README](playwright-pytest-demo/README.md) |
+| `测试知识整理/`          | 测试与质量工程笔记：功能 / 接口自动化 / 性能 / 质量工程 / AI 评测的通用方法与口径 | Markdown 笔记 | [README](测试知识整理/README.md) |
 | `docker-compose.yml` / `jenkins/` | 容器化练习环境：靶场前后端 + Jenkins，同一 Compose 网络内用服务名互通 | Docker Compose + Jenkins LTS | 见下文「容器化一键环境」 |
 
 ## 快速开始
